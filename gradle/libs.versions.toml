@@ -3,7 +3,7 @@
 authlib = "6.0.54"
 brigadier = "1.3.10"
 paper = "1.21.11-R0.1-SNAPSHOT"
-packetEvents = "2.12.1"
+packetEvents = "2.14.0" # was 2.12.1 — 2.14.0 adds Minecraft 26.3 support
 
 # External "hooks" or plugins that we might interact with
 geyser = "2.7.0-SNAPSHOT"
@@ -17,7 +17,7 @@ worldguard = "7.0.16"
 # Shaded dependencies
 annotations = "26.1.0"
 bstats = "3.1.0"
-commandApi = "11.2.0"
+commandApi = "12.1.0"   # was 11.2.0 — 12.1.0 adds Minecraft 26.3 support
 fastUtil = "8.5.15"
 foliaScheduler = "0.8.0"
 gson = "2.13.1"
