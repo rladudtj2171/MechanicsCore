@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class FakeDisplayEntity_26_3_R1 extends FakeEntity_26_3_R1 implements FakeDisplayEntity {
 
-    public FakeDisplayEntity_26_2_R1(@NotNull Location location, @NotNull EntityType type, @Nullable Object data) {
+    public FakeDisplayEntity_26_3_R1(@NotNull Location location, @NotNull EntityType type, @Nullable Object data) {
         super(location, type, data);
 
         if (type != EntityType.BLOCK_DISPLAY && type != EntityType.ITEM_DISPLAY && type != EntityType.TEXT_DISPLAY)
