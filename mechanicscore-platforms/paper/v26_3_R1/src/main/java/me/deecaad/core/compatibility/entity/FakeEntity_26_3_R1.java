@@ -45,6 +45,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
+import net.minecraft.network.protocol.game.VecDelta;
+import net.minecraft.world.entity.UpdateInterval;
+import org.bukkit.craftbukkit.inventory.CraftItemStack;
+
 import static me.deecaad.core.compatibility.entity.Entity_26_3_R1.getEntityData;
 import static net.minecraft.network.protocol.game.ClientboundMoveEntityPacket.PosRot;
 import static net.minecraft.network.protocol.game.ClientboundMoveEntityPacket.Rot;
@@ -117,7 +121,7 @@ public class FakeEntity_26_3_R1 extends FakeEntity {
 
         this.setLocation(x, y, z, location.getYaw(), location.getPitch());
         this.cache = entity.getId();
-        this.serverEntity = new ServerEntity(handle, entity, entity.getType().updateInterval(), entity.getType().trackDeltas(), new ServerEntity.Synchronizer() {
+        this.serverEntity = new ServerEntity(handle, entity, UpdateInterval.periodic(entity.getType().updateInterval()), entity.getType().trackDeltas(), new ServerEntity.Synchronizer() {
             @Override
             public void sendToTrackingPlayers(Packet<? super ClientGamePacketListener> packet) {
             }
@@ -146,7 +150,7 @@ public class FakeEntity_26_3_R1 extends FakeEntity {
     @Override
     public Object getData() {
         return switch (type) {
-            case ITEM -> item.asBukkitCopy();
+            case ITEM -> CraftItemStack.asBukkitMirror(item).clone();
             case FALLING_BLOCK -> CraftBlockData.createData(block);
             default -> null;
         };
@@ -200,7 +204,7 @@ public class FakeEntity_26_3_R1 extends FakeEntity {
 
     @Override
     public void setPositionRotation(short dx, short dy, short dz, byte yaw, byte pitch) {
-        PosRot packet = new PosRot(cache, dx, dy, dz, yaw, pitch, false);
+        PosRot packet = new PosRot(cache, new VecDelta.Linear(dx, dy, dz), yaw, pitch, false);
         ClientboundRotateHeadPacket head = new ClientboundRotateHeadPacket(entity, convertYaw(yaw));
 
         sendPackets(packet, head);
