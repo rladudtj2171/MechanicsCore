@@ -29,8 +29,11 @@ dependencies {
     file("../mechanicscore-platforms/paper").listFiles()?.forEach {
         implementation(project(":${it.name}"))
     }
-
-    implementation(libs.commandApiShade)
+    implementation(libs.commandApiShade) {
+        exclude(group = "dev.jorel", module = "commandapi-paper-vh")
+        exclude(group = "dev.jorel", module = "commandapi-paper-mojang-mapped")
+        exclude(group = "dev.jorel", module = "commandapi-paper-nms-dependency")
+    }
 }
 
 paperPluginYaml {
